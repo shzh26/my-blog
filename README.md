@@ -82,13 +82,13 @@ excerpt: 显示在列表中的摘要
    git add .
    git commit -m "init: 个人博客"
    git branch -M main
-   git remote add origin https://github.com/你的用户名/my-blog.git
+   git remote add origin https://github.com/shzh26/my-blog.git
    git push -u origin main
    ```
 
 3. 打开仓库 **Settings → Pages**，在 **Build and deployment → Source** 中选择 **GitHub Actions**（不需要选分支目录）。
 4. 等待 **Actions** 页面中的 `Deploy Blog to GitHub Pages` 工作流变成绿色，站点即可通过
-   `https://你的用户名.github.io/my-blog/` 访问。
+   `https://shzh26.github.io/my-blog/` 访问。
 5. 以后每次 `git push`，都会自动重新构建部署。
 
 > 项目站点的资源前缀 `/my-blog/` 已在配置中根据 GitHub 仓库名自动适配；
@@ -111,7 +111,7 @@ excerpt: 显示在列表中的摘要
 
    ```ts
    giscus: {
-     repo: '你的用户名/仓库名',
+     repo: 'shzh26/my-blog',
      repoId: 'R_xxx',
      category: 'General',
      categoryId: 'DIC_xxx'

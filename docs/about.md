@@ -16,8 +16,7 @@ title: 关于我
 
 ## 联系方式
 
-- GitHub：[your-name](https://github.com/your-name)
-- 邮箱：<you@example.com>
+- GitHub：[shzh26](https://github.com/shzh26)
 - 其他社交账号：在 `docs/.vitepress/config.mts` 的 `socialLinks` 中配置
 
 ## 关于这个站点

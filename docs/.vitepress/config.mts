@@ -39,7 +39,7 @@ export default defineConfig<BlogThemeConfig>({
     ],
 
     socialLinks: [
-      { icon: 'github', link: 'https://github.com/your-name/your-repo' }
+      { icon: 'github', link: 'https://github.com/shzh26' }
     ],
 
     footer: {
