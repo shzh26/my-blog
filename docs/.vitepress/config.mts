@@ -1,0 +1,87 @@
+import { defineConfig, type DefaultTheme } from 'vitepress'
+
+/** Giscus 评论配置，填写后自动开启，获取方式见 README */
+interface GiscusConfig {
+  repo: string
+  repoId: string
+  category?: string
+  categoryId: string
+}
+
+interface BlogThemeConfig extends DefaultTheme.Config {
+  giscus?: GiscusConfig
+}
+
+// 部署到 GitHub Pages 项目站点（owner/repo 形式）时，资源路径需要 /repo名/ 前缀。
+// 本地开发、Vercel / Netlify、自定义域名、owner.github.io 仓库均使用 /。
+// 也可以在构建前设置环境变量 BASE_PATH=/your-path/ 手动覆盖。
+const isGitHubActions = process.env.GITHUB_ACTIONS === 'true'
+const repository = process.env.GITHUB_REPOSITORY ?? ''
+const repoName = repository.includes('/') ? repository.split('/')[1] : ''
+const isUserOrOrgPage = repoName.endsWith('.github.io')
+const base =
+  process.env.BASE_PATH ||
+  (isGitHubActions && repoName && !isUserOrOrgPage ? `/${repoName}/` : '/')
+
+export default defineConfig<BlogThemeConfig>({
+  lang: 'zh-CN',
+  title: '我的博客',
+  description: '记录技术、思考与生活',
+  base,
+  lastUpdated: true,
+  cleanUrls: true,
+
+  themeConfig: {
+    nav: [
+      { text: '首页', link: '/' },
+      { text: '文章', link: '/posts/' },
+      { text: '关于', link: '/about' }
+    ],
+
+    socialLinks: [
+      { icon: 'github', link: 'https://github.com/your-name/your-repo' }
+    ],
+
+    footer: {
+      message: '基于 VitePress 构建',
+      copyright: `Copyright © ${new Date().getFullYear()} 我的博客`
+    },
+
+    search: {
+      provider: 'local',
+      options: {
+        translations: {
+          button: { buttonText: '搜索文章' },
+          modal: {
+            displayDetails: '显示详细列表',
+            resetButtonTitle: '清除查询条件',
+            backButtonTitle: '返回',
+            noResultsText: '没有找到结果',
+            footer: {
+              selectText: '选择',
+              navigateText: '切换',
+              closeText: '关闭'
+            }
+          }
+        }
+      }
+    },
+
+    outline: { label: '本页目录', level: [2, 3] },
+    docFooter: { prev: '上一篇', next: '下一篇' },
+    lastUpdatedText: '最后更新于',
+    returnToTopLabel: '回到顶部',
+    sidebarMenuLabel: '菜单',
+    darkModeSwitchLabel: '外观',
+    lightModeSwitchTitle: '切换到浅色模式',
+    darkModeSwitchTitle: '切换到深色模式',
+
+    // 👇 评论区：把四个空字符串按 README 填好即可生效；留空则不显示评论区
+    giscus: {
+      repo: '',
+      repoId: '',
+      category: 'General',
+      categoryId: ''
+    }
+  }
+})
