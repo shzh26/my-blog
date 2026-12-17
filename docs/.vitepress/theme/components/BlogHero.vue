@@ -23,7 +23,7 @@ import { withBase } from 'vitepress'
         />
       </svg>
       <h1>我的博客</h1>
-      <p>浮江淮而西，容与四方 · 食味、行旅与所思</p>
+      <p>庭院很大，可以有围墙</p>
       <div class="blog-hero-actions">
         <a class="blog-btn primary" :href="withBase('/posts/')">开始阅读</a>
         <a class="blog-btn ghost" :href="withBase('/about')">关于我</a>
