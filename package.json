@@ -8,9 +8,12 @@
     "dev": "vitepress dev docs",
     "build": "vitepress build docs",
     "preview": "vitepress preview docs",
-    "new": "node scripts/new-post.mjs"
+    "new": "node scripts/new-post.mjs",
+    "build:private": "node scripts/build-private.mjs"
   },
   "devDependencies": {
+    "markdown-it": "^15.1.0",
+    "pagecrypt": "^7.1.0",
     "vitepress": "^1.5.0"
   }
 }
