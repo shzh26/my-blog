@@ -55,7 +55,7 @@ export default defineConfig<BlogThemeConfig>({
     footer: {
       // 私密品酒页是 public 下的独立加密 HTML，用 base 拼绝对路径；
       // 新标签打开以避开 SPA 路由，未输入密码只能看到密码门。
-      message: `基于 VitePress 构建 · <a class="footer-private-link" href="${base}notes/wine.html" target="_blank" rel="noopener">品酒笔记</a>`,
+      message: `基于 VitePress 构建 · <a class="footer-private-link" href="${base}notes/" target="_blank" rel="noopener">书架</a>`,
       copyright: `Copyright © ${new Date().getFullYear()} 我的博客`
     },
 
