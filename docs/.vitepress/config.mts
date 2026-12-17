@@ -25,7 +25,7 @@ const base =
 
 export default defineConfig<BlogThemeConfig>({
   lang: 'zh-CN',
-  title: '我的博客',
+  title: '江绸的博客',
   description: '记录技术、思考与生活',
   base,
   lastUpdated: true,

@@ -5,3 +5,6 @@ docs/.vitepress/cache/
 *.log
 .env
 .env.local
+
+# 仅保存在本机、不发布的私有文章
+/private/

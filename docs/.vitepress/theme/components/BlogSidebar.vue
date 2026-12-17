@@ -27,6 +27,7 @@ const monthLabel = (m) => {
       <p class="blog-about-desc">我喜欢你看见我时的样子</p>
       <div class="blog-about-links">
         <a :href="withBase('/about')">关于我</a>
+        <a href="mailto:zh_shan@stu.xjtu.edu.cn">邮箱</a>
         <a href="https://github.com/shzh26" target="_blank" rel="noreferrer">GitHub</a>
       </div>
     </div>

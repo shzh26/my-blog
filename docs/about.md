@@ -6,7 +6,7 @@ title: 关于我
 
 你好，我是 **IRRefutable**。
 
-这里可以写一段个人介绍：我是谁、在做什么、关注哪些领域，以及为什么写这个博客。
+这里是一段个人介绍：我是谁、我在做什么、我关注哪些领域，以及我为什么写这个博客。
 
 ## 我关注的方向
 
@@ -16,8 +16,8 @@ title: 关于我
 
 ## 联系方式
 
+- 邮箱：[zh_shan@stu.xjtu.edu.cn](mailto:zh_shan@stu.xjtu.edu.cn)
 - GitHub：[shzh26](https://github.com/shzh26)
-- 其他社交账号：在 `docs/.vitepress/config.mts` 的 `socialLinks` 中配置
 
 ## 关于这个站点
 
