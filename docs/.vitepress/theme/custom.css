@@ -80,6 +80,13 @@
   padding: 0 24px;
 }
 
+/* 首页全屏封面：放开容器宽度与内边距，文章区由 .blog-wrap 自行限宽 */
+.blog-route.home-route .vp-doc > .container,
+.blog-route.home-route .VPPage .container {
+  max-width: none !important;
+  padding: 0 !important;
+}
+
 .blog-wrap {
   max-width: 1200px;
   margin: 0 auto;

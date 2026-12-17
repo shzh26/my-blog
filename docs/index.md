@@ -1,6 +1,6 @@
 ---
 layout: page
-pageClass: blog-route
+pageClass: blog-route home-route
 title: 首页
 ---
 
