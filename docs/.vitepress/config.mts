@@ -31,6 +31,16 @@ export default defineConfig<BlogThemeConfig>({
   lastUpdated: true,
   cleanUrls: true,
 
+  head: [
+    [
+      'link',
+      {
+        rel: 'stylesheet',
+        href: 'https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@400;500;600;700;900&display=swap'
+      }
+    ]
+  ],
+
   themeConfig: {
     nav: [
       { text: '首页', link: '/' },
