@@ -653,3 +653,39 @@ body.home-immersive .VPNavScreen a,
 body.home-immersive .VPNavScreen .text {
   color: rgba(248, 243, 231, 0.94) !important;
 }
+
+/* ============ 咖啡探店图文页 ============ */
+
+.coffee-article .vp-doc h2 {
+  margin-top: 2.6em;
+  padding-left: 13px;
+  border-left: 4px solid var(--blog-accent);
+  letter-spacing: 0.1em;
+}
+
+.coffee-article .vp-doc h2:first-of-type {
+  margin-top: 1.5em;
+}
+
+.coffee-article .vp-doc h3 {
+  margin: 32px 0 4px;
+  font-size: 1.12rem;
+  letter-spacing: 0.03em;
+  border: none;
+}
+
+.coffee-article .vp-doc h3 + p {
+  margin-top: 0;
+  color: var(--blog-text);
+}
+
+.coffee-article .vp-doc img {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  max-height: 600px;
+  margin: 12px auto 8px;
+  border-radius: 14px;
+  background: var(--blog-card);
+  box-shadow: var(--blog-shadow-hover);
+}
