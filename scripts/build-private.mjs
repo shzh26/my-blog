@@ -220,7 +220,104 @@ async function main() {
     }
 
     const html = pageTemplate(title, bodyHtml)
-    const encrypted = await encryptHTML(html, password)
+    let encrypted = await encryptHTML(html, password)
+
+    // —— 自定义密码门外观 ——
+    // 所有选择器都以 body:has(#pwd) 限定：只在“仍有密码框”的锁定态生效；
+    // 解密后 #pwd 被移除，这些规则自动失效，不会影响正文。
+    const gateStyle = `
+      :root:has(#pwd) { color-scheme: light; }
+      body:has(#pwd) {
+        background: #f4f6f4 !important;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+          "Hiragino Sans GB", "Microsoft YaHei", sans-serif !important;
+      }
+      body:has(#pwd) main {
+        background: #f4f6f4 !important;
+      }
+      body:has(#pwd) .box {
+        background: #ffffff !important;
+        border: 1px solid #e3eae7 !important;
+        border-radius: 18px !important;
+        box-shadow: 0 18px 50px rgba(44, 83, 77, 0.10) !important;
+        padding: 30px 32px 28px !important;
+        width: 380px !important;
+        max-width: calc(100% - 32px) !important;
+        color: #24312e !important;
+      }
+      body:has(#pwd) #msg {
+        color: #40524d !important;
+        font-size: 15px !important;
+        line-height: 1.7 !important;
+      }
+      body:has(#pwd) #locked { color: #3a6b63 !important; }
+      body:has(#pwd) #pwd {
+        display: block !important;
+        width: 100% !important;
+        height: auto !important;
+        background: #ffffff !important;
+        color: #24312e !important;
+        border: 1.5px solid #cdd8d4 !important;
+        border-radius: 10px !important;
+        padding: 12px 14px !important;
+        margin: 0 0 14px !important;
+        font-size: 16px !important;
+        box-sizing: border-box !important;
+      }
+      body:has(#pwd) #pwd:focus {
+        outline: none !important;
+        border-color: #3a6b63 !important;
+        box-shadow: 0 0 0 3px rgba(58, 107, 99, 0.16) !important;
+      }
+      body:has(#pwd) input[type="submit"],
+      body:has(#pwd) button[type="submit"] {
+        display: block !important;
+        width: 100% !important;
+        background: #3a6b63 !important;
+        color: #ffffff !important;
+        border: none !important;
+        border-radius: 10px !important;
+        padding: 12px 16px !important;
+        font-size: 16px !important;
+        cursor: pointer !important;
+        transition: background 0.15s ease !important;
+      }
+      body:has(#pwd) input[type="submit"]:hover,
+      body:has(#pwd) button[type="submit"]:hover { background: #2c534d !important; }
+    `
+    const gateScript = `
+      (function () {
+        function zh() {
+          var p = document.querySelector('#msg');
+          if (p && /password protected/i.test(p.textContent)) {
+            p.textContent = '这是私人记录，请输入访问密码';
+          }
+          var s = document.querySelector('input[type="submit"]');
+          if (s && /submit/i.test(s.value)) { s.value = '进入'; }
+        }
+        if (document.readyState === 'loading') {
+          document.addEventListener('DOMContentLoaded', zh);
+        } else { zh(); }
+      })();
+    `
+    const gateSnippet = `<style>${gateStyle}</style><script>${gateScript}</script>`
+
+    encrypted = encrypted.replace(
+      /<title>[\s\S]*?<\/title>/i,
+      '<title>私人记录</title>',
+    )
+    // 静态替换默认英文文案（含 JS 中用于重置提示的字符串），避免运行时被覆盖。
+    encrypted = encrypted
+      .split('This page is password protected.')
+      .join('这是私人记录，请输入访问密码')
+      .split('value="Submit"')
+      .join('value="进入"')
+    if (/<\/head>/i.test(encrypted)) {
+      encrypted = encrypted.replace(/<\/head>/i, `${gateSnippet}</head>`)
+    } else {
+      encrypted = gateSnippet + encrypted
+    }
+
     const outFile = path.join(OUT_DIR, `${slug}.html`)
     fs.writeFileSync(outFile, encrypted, 'utf8')
     console.log(`已加密生成: docs/public/notes/${slug}.html （源: private/${page.src}）`)
