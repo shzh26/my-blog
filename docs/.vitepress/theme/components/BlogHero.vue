@@ -22,7 +22,7 @@ import { withBase } from 'vitepress'
           opacity="0.09"
         />
       </svg>
-      <h1>我的博客</h1>
+      <h1>江绸的博客</h1>
       <p>庭院很大，可以有围墙</p>
       <div class="blog-hero-actions">
         <a class="blog-btn primary" :href="withBase('/posts/')">开始阅读</a>
