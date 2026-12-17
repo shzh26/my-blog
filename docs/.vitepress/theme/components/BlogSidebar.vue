@@ -24,7 +24,7 @@ const monthLabel = (m) => {
     <div class="blog-widget blog-about">
       <div class="blog-avatar">单</div>
       <div class="blog-about-name">我的博客</div>
-      <p class="blog-about-desc">遇有所得，归而辄书。</p>
+      <p class="blog-about-desc">我喜欢你看见我时的样子。</p>
       <div class="blog-about-links">
         <a :href="withBase('/about')">关于我</a>
         <a href="mailto:zh_shan@stu.xjtu.edu.cn">邮箱</a>
