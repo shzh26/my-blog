@@ -1,19 +1,42 @@
 <script setup>
+import { onMounted, onUnmounted } from 'vue'
 import { withBase } from 'vitepress'
 
 const scrollDown = () => {
   if (typeof document === 'undefined') return
   document.querySelector('.blog-wrap')?.scrollIntoView({ behavior: 'smooth' })
 }
+
+let onScroll = null
+
+onMounted(() => {
+  document.body.classList.add('home-immersive')
+  onScroll = () => {
+    document.body.classList.toggle('home-nav-solid', window.scrollY > 80)
+  }
+  window.addEventListener('scroll', onScroll, { passive: true })
+  onScroll()
+})
+
+onUnmounted(() => {
+  document.body.classList.remove('home-immersive', 'home-nav-solid')
+  if (onScroll) window.removeEventListener('scroll', onScroll)
+})
 </script>
 
 <template>
   <section class="hero-full">
-    <img
-      class="hero-bg"
-      :src="withBase('/images/woman-with-parasol.jpg')"
-      alt="克劳德·莫奈《撑阳伞的女人》"
-    />
+    <picture>
+      <source
+        media="(max-width: 960px)"
+        :srcset="withBase('/images/woman-with-parasol.jpg')"
+      />
+      <img
+        class="hero-bg"
+        :src="withBase('/images/woman-with-parasol-wide.jpg')"
+        alt="克劳德·莫奈《撑阳伞的女人》"
+      />
+    </picture>
     <div class="hero-shade" aria-hidden="true"></div>
 
     <div class="hero-content">
@@ -38,8 +61,8 @@ const scrollDown = () => {
 .hero-full {
   position: relative;
   width: 100%;
-  height: calc(100svh - var(--vp-nav-height, 64px));
-  min-height: 540px;
+  height: 100svh;
+  margin-top: calc(-1 * var(--vp-nav-height, 64px));
   overflow: hidden;
   background: #22303c;
 }
@@ -66,7 +89,7 @@ const scrollDown = () => {
     ),
     linear-gradient(
       180deg,
-      rgba(12, 20, 30, 0.3) 0%,
+      rgba(12, 20, 30, 0.34) 0%,
       rgba(12, 20, 30, 0) 24%,
       rgba(12, 20, 30, 0) 60%,
       rgba(12, 20, 30, 0.4) 100%
@@ -88,7 +111,6 @@ const scrollDown = () => {
   color: #f8f3e7;
 }
 
-/* 文字后方柔和暗晕，保证居中时可读，又不压暗整幅画 */
 .hero-content::before {
   content: "";
   position: absolute;
@@ -208,7 +230,8 @@ const scrollDown = () => {
 
 @media (max-width: 960px) {
   .hero-full {
-    height: calc(100svh - var(--vp-nav-height-mobile, 56px));
+    height: 100svh;
+    margin-top: calc(-1 * var(--vp-nav-height-mobile, 56px));
     min-height: 500px;
   }
 

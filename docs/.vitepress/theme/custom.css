@@ -548,3 +548,65 @@
     font-size: 1.14rem;
   }
 }
+
+/* ============ 首页沉浸式透明导航（仅封面位于顶部时） ============ */
+
+body.home-immersive:not(.home-nav-solid) {
+  --vp-nav-bg-color: transparent;
+  --vp-c-bg: transparent;
+  --vp-c-divider: transparent;
+  --vp-nav-divider-color: transparent;
+  --vp-nav-logo-height: 24px;
+}
+
+body.home-immersive:not(.home-nav-solid) .VPNav,
+body.home-immersive:not(.home-nav-solid) .VPNavBar,
+body.home-immersive:not(.home-nav-solid) .VPNavBar .content,
+body.home-immersive:not(.home-nav-solid) .VPNavBar .curtain,
+body.home-immersive:not(.home-nav-solid) .VPNavBar .divider {
+  background: transparent !important;
+  border-bottom-color: transparent !important;
+  box-shadow: none !important;
+}
+
+body.home-immersive:not(.home-nav-solid) .VPNavBar .divider {
+  opacity: 0 !important;
+}
+
+body.home-immersive:not(.home-nav-solid) .VPNavBarTitle .title,
+body.home-immersive:not(.home-nav-solid) .VPNavBarMenuLink,
+body.home-immersive:not(.home-nav-solid) .VPNavBarMenuLink:hover,
+body.home-immersive:not(.home-nav-solid) .VPNavBarSocialLink,
+body.home-immersive:not(.home-nav-solid) .VPLocalNavOutlineDropdown button,
+body.home-immersive:not(.home-nav-solid) .VPNavBarHamburger .container {
+  color: rgba(248, 243, 231, 0.95) !important;
+  text-shadow: 0 1px 10px rgba(8, 15, 24, 0.5);
+}
+
+body.home-immersive:not(.home-nav-solid) .VPNavBar .VPNavBarAppearance,
+body.home-immersive:not(.home-nav-solid) .VPNavBar .VPNavBarSocialLinks,
+body.home-immersive:not(.home-nav-solid) .VPNavBar .VPNavBarExtra {
+  color: rgba(248, 243, 231, 0.94) !important;
+}
+
+/* 搜索框在透明导航上改为半透明浅底 */
+body.home-immersive:not(.home-nav-solid) .VPNavBarSearchButton {
+  background: rgba(248, 243, 231, 0.14) !important;
+  border-color: rgba(248, 243, 231, 0.28) !important;
+}
+
+body.home-immersive:not(.home-nav-solid) .VPNavBarSearchButton .text,
+body.home-immersive:not(.home-nav-solid) .VPNavBarSearchButton .kbd {
+  color: rgba(248, 243, 231, 0.85) !important;
+}
+
+/* 移动端展开的菜单面板保持浅色，避免透明叠在封面上 */
+body.home-immersive .VPNavScreen,
+body.home-immersive .VPNavScreen .container {
+  background: var(--blog-card) !important;
+}
+
+body.home-immersive.home-nav-solid .VPNavBar {
+  background: color-mix(in srgb, var(--blog-bg) 88%, transparent) !important;
+  backdrop-filter: blur(12px);
+}
