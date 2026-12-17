@@ -26,13 +26,14 @@ features:
 ---
 
 <script setup>
+import { withBase } from 'vitepress'
 import { data as posts } from './posts.data'
 </script>
 
 <div class="latest-posts">
   <h2>最新文章</h2>
   <article v-for="post in posts.slice(0, 5)" :key="post.url" class="post-entry">
-    <a class="post-link" :href="post.url">
+    <a class="post-link" :href="withBase(post.url)">
       <span class="post-title">{{ post.title }}</span>
       <span class="post-date">{{ post.date }}</span>
     </a>
