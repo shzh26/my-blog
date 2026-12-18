@@ -45,6 +45,7 @@ export default defineConfig<BlogThemeConfig>({
     nav: [
       { text: '首页', link: '/' },
       { text: '文章', link: '/posts/' },
+      { text: '画廊', link: '/gallery' },
       { text: '关于', link: '/about' }
     ],
 
