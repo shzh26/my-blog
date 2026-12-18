@@ -9,9 +9,7 @@ import fuxikeRaw from '../../../posts/fuxike.md?raw'
 
 const coverImg = withBase('/images/woman-with-parasol-wide.jpg')
 const gardenImg = withBase('/gallery/v5-garden.jpg')
-// A local preview can override the first frame without bundling the film in production.
-const preview = import.meta.env.DEV && import.meta.env.VITE_GALLERY_FILM
-const cathedralImg = withBase(preview ? import.meta.env.VITE_GALLERY_HALL : '/gallery/cathedral.webp')
+const cathedralImg = withBase('/gallery/v6-cathedral.jpg')
 const domeImg = withBase('/gallery/v4-dome.jpg')
 const templeImg = withBase('/gallery/gate-sky.webp')
 const libraryImg = withBase('/gallery/v6-library.jpg')
@@ -48,9 +46,7 @@ const articles = {
 
 // 以 1120 × 630 的设计稿为坐标系。每个画框可单独指定影像页或静态图。
 const frames = [
-  { x: 122, y: 406, w: 131, h: 195, ...(preview
-    ? { title: import.meta.env.VITE_GALLERY_TITLE, film: withBase(preview) }
-    : { title: '小镇街景', image: 'town' }) },
+  { x: 122, y: 406, w: 131, h: 195, title: '商籁致阿特波洛斯', film: withBase('/sonnet/index.html') },
   { x: 312, y: 449, w: 74, h: 131, title: '窗前', image: 'dawn' },
   { x: 399, y: 470, w: 44, h: 86, title: '天使', image: 'angel' },
   { x: 721, y: 470, w: 44, h: 86, title: '河畔', image: 'river' },

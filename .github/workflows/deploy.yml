@@ -38,6 +38,14 @@ jobs:
       - name: Build with VitePress
         run: npm run build
 
+      - name: Add the streaming copy of the film
+        run: |
+          cd docs/.vitepress/dist/sonnet
+          curl --fail --location --retry 3 --silent --show-error \
+            https://github.com/shzh26/my-blog/releases/download/sonnet-water244/sonnet-web.mp4 \
+            --output film.mp4
+          echo '3f4939bec3f82a74a0d0ec84de7868e25f7f7e35d937955cc1e698913faa66ea  film.mp4' | sha256sum --check
+
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
