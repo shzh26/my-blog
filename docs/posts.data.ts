@@ -23,7 +23,11 @@ function formatDate(value: unknown): string {
 export default createContentLoader('posts/*.md', {
   transform(raw): PostSummary[] {
     return raw
-      .filter((item) => !item.url.endsWith('/posts/') && !item.url.endsWith('/posts/index'))
+      .filter((item) =>
+        !item.url.endsWith('/posts/') &&
+        !item.url.endsWith('/posts/index') &&
+        !item.frontmatter.unlisted
+      )
       .map((item) => ({
         title: String(item.frontmatter.title ?? item.title ?? '未命名文章'),
         url: item.url,
