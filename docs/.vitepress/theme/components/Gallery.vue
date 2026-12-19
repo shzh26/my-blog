@@ -8,11 +8,11 @@ import fuxikeRaw from '../../../posts/fuxike.md?raw'
 /* ---------------- 资源 ---------------- */
 
 const coverImg = withBase('/images/woman-with-parasol-wide.jpg')
-const gardenImg = withBase('/gallery/v5-garden.jpg')
+const gardenImg = withBase('/gallery/v5-garden-wide.jpg')
 const cathedralImg = withBase('/gallery/v6-cathedral.jpg')
-const domeImg = withBase('/gallery/v4-dome.jpg')
-const templeImg = withBase('/gallery/gate-sky.webp')
-const libraryImg = withBase('/gallery/v6-library.jpg')
+const domeImg = withBase('/gallery/v4-dome-wide.jpg')
+const templeImg = withBase('/gallery/gate-sky-wide.jpg')
+const libraryImg = withBase('/gallery/v6-library-wide.jpg')
 const gateLeaves = ['left', 'right'].map(side => withBase(`/gallery/gate-${side}.webp`))
 const notesHref = withBase('/notes/index.html')
 const homeHref = withBase('/')
@@ -62,7 +62,6 @@ const shelfBooks = [
 /* ---------------- 状态 ---------------- */
 
 const trackRef = ref(null)
-const viewportRef = ref(null)
 const stageRef = ref(null)
 const whiteRef = ref(null)
 const gateRef = ref(null)
@@ -137,7 +136,7 @@ function onKey(e) {
 }
 
 /* ---------------- 滚动时间线 ----------------
-   轨道是一条长滚动区，内部 16:9 舞台 sticky；
+   轨道是一条长滚动区，内部全屏画面 sticky；
    各场景按总进度 p 做交叉溶解与轻微推进，末段白光把神庙门溶入图书馆。 */
 
 const clamp01 = (v) => Math.min(1, Math.max(0, v))
@@ -181,10 +180,9 @@ function renderTimeline() {
   }
 
   for (const node of layerNodes) {
-    const { el, amb, a, d, zoom } = node
+    const { el, a, d, zoom } = node
     const op = envelope(p, node.a, node.b, node.c, node.d)
     if (el) el.style.opacity = op.toFixed(3)
-    if (amb) amb.style.opacity = op.toFixed(3)
     if (!reduceMotion && el && op > 0) {
       const local = clamp01((p - a) / (d - a))
       const scale = (node.key === 'temple' ? 1.015 : 1.035) + local * zoom
@@ -229,13 +227,11 @@ onMounted(() => {
   document.body.classList.add('gx-body')
 
   const stage = stageRef.value
-  const vp = viewportRef.value
   if (stage) {
     layerNodes = SCENES.map((cfg) => {
       const el = stage.querySelector(`[data-scene="${cfg.key}"]`)
-      const amb = vp ? vp.querySelector(`[data-ambient="${cfg.key}"]`) : null
-      return { ...cfg, el, amb }
-    }).filter((n) => n.el || n.amb)
+      return { ...cfg, el }
+    }).filter((n) => n.el)
   }
 
   window.addEventListener('scroll', onScroll, { passive: true })
@@ -276,19 +272,9 @@ onBeforeUnmount(() => {
       </div>
     </section>
 
-    <!-- 长滚动轨道 + 固定 16:9 舞台 -->
+    <!-- 长滚动轨道 + 全屏覆盖舞台 -->
     <main ref="trackRef" class="gx-track" :inert="!!cinema || !!reader">
-      <div ref="viewportRef" class="gx-viewport">
-        <!-- 舞台外黑边：同场景放大模糊填充，随交叉溶解同步 -->
-        <div class="gx-ambient" aria-hidden="true">
-          <div
-            v-for="cfg in SCENES"
-            :key="`amb-${cfg.key}`"
-            class="gx-ambient-img"
-            :data-ambient="cfg.key"
-            :style="{ backgroundImage: `url(${cfg.img})` }"
-          ></div>
-        </div>
+      <div class="gx-viewport">
         <div ref="stageRef" class="gx-stage">
 
           <!-- 花园石阶与鸽群 -->
@@ -298,19 +284,21 @@ onBeforeUnmount(() => {
           </section>
 
           <!-- 白石教堂与画框 -->
-          <section class="gx-layer" data-scene="cathedral" :inert="!galleryActive">
+          <section class="gx-layer gx-layer--original" data-scene="cathedral" :inert="!galleryActive">
             <img class="gx-img" :src="cathedralImg" alt="玫瑰窗下的白石中殿，两侧各悬三幅画" />
-            <button
-              v-for="frame in frames"
-              :key="frame.x"
-              class="gx-frame-hot"
-              type="button"
-              :style="pos(frame)"
-              :aria-label="`${frame.film ? '播放' : '查看'}《${frame.title}》`"
-              @click="openCinema(frame)"
-            >
-              <span class="gx-frame-hover"></span>
-            </button>
+            <div class="gx-coords">
+              <button
+                v-for="frame in frames"
+                :key="frame.x"
+                class="gx-frame-hot"
+                type="button"
+                :style="pos(frame)"
+                :aria-label="`${frame.film ? '播放' : '查看'}《${frame.title}》`"
+                @click="openCinema(frame)"
+              >
+                <span class="gx-frame-hover"></span>
+              </button>
+            </div>
           </section>
 
           <!-- 穹顶 -->
@@ -321,48 +309,52 @@ onBeforeUnmount(() => {
           <!-- 静水之门 -->
           <section class="gx-layer" data-scene="temple">
             <img class="gx-img" :src="templeImg" alt="立在静水上的双扇门与倒影" />
-            <div ref="gateRef" class="gx-gate" aria-hidden="true">
-              <svg width="0" height="0" focusable="false">
-                <filter id="gx-ripple" x="-10%" y="-5%" width="120%" height="110%" color-interpolation-filters="sRGB">
-                  <feTurbulence baseFrequency="0.022 0.34" numOctaves="2" seed="12" result="waves" />
-                  <feDisplacementMap in="SourceGraphic" in2="waves" scale="16" xChannelSelector="R" yChannelSelector="G" />
-                </filter>
-              </svg>
-              <div v-for="plane in ['doors', 'water']" :key="plane" :class="`gx-${plane}`">
-                <div class="gx-hinges">
-                  <img v-for="src in gateLeaves" :key="src" :src="src" class="gx-leaf" alt="" />
+            <div class="gx-coords">
+              <div ref="gateRef" class="gx-gate" aria-hidden="true">
+                <svg width="0" height="0" focusable="false">
+                  <filter id="gx-ripple" x="-10%" y="-5%" width="120%" height="110%" color-interpolation-filters="sRGB">
+                    <feTurbulence baseFrequency="0.022 0.34" numOctaves="2" seed="12" result="waves" />
+                    <feDisplacementMap in="SourceGraphic" in2="waves" scale="16" xChannelSelector="R" yChannelSelector="G" />
+                  </filter>
+                </svg>
+                <div v-for="plane in ['doors', 'water']" :key="plane" :class="`gx-${plane}`">
+                  <div class="gx-hinges">
+                    <img v-for="src in gateLeaves" :key="src" :src="src" class="gx-leaf" alt="" />
+                  </div>
                 </div>
               </div>
+              <div ref="templeGlowRef" class="gx-temple-glow"></div>
             </div>
-            <div ref="templeGlowRef" class="gx-temple-glow"></div>
           </section>
 
           <!-- 天堂图书馆 -->
-          <section class="gx-layer gx-library-layer" data-scene="library" :inert="!libraryActive">
+          <section class="gx-layer gx-library-layer gx-layer--anchor-bottom" data-scene="library" :inert="!libraryActive">
             <img class="gx-img" :src="libraryImg" alt="双层书廊环绕着正对落地窗的书桌" />
 
-            <div class="gx-shelf-layer">
-              <button
-                v-for="(b, i) in shelfBooks"
-                :key="b.id"
-                type="button"
-                class="gx-book-hot"
-                :class="{ picked: pickedId === b.id, private: !!b.href }"
-                :style="pos(b)"
-                :aria-label="`抽出《${b.title}》`"
-                @click="pickBook(b)"
-              >
-                <span class="gx-book-hover"></span>
-                <span class="gx-book-label"><span>{{ b.title }}</span></span>
-                <span v-if="i === 0 && showHint && libraryActive" class="gx-book-pulse"></span>
-              </button>
-            </div>
-
-            <transition name="gx-fade">
-              <div v-if="showHint && libraryActive && !reader" class="gx-hint">
-                <span>书架上的书，可以抽出来，到窗前书桌上读</span>
+            <div class="gx-coords">
+              <div class="gx-shelf-layer">
+                <button
+                  v-for="(b, i) in shelfBooks"
+                  :key="b.id"
+                  type="button"
+                  class="gx-book-hot"
+                  :class="{ picked: pickedId === b.id, private: !!b.href }"
+                  :style="pos(b)"
+                  :aria-label="`抽出《${b.title}》`"
+                  @click="pickBook(b)"
+                >
+                  <span class="gx-book-hover"></span>
+                  <span class="gx-book-label"><span>{{ b.title }}</span></span>
+                  <span v-if="i === 0 && showHint && libraryActive" class="gx-book-pulse"></span>
+                </button>
               </div>
-            </transition>
+
+              <transition name="gx-fade">
+                <div v-if="showHint && libraryActive && !reader" class="gx-hint">
+                  <span>书架上的书，可以抽出来，到窗前书桌上读</span>
+                </div>
+              </transition>
+            </div>
           </section>
 
           <!-- 门 → 图书馆 的白金光溶解 -->
@@ -479,57 +471,39 @@ onBeforeUnmount(() => {
   position: sticky;
   top: 0;
   height: 100vh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
   overflow: hidden;
-  background: #07080c;
-}
-
-/* 舞台外的模糊环境填充（旧版做法） */
-.gx-ambient {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  overflow: hidden;
-  background: #07080c;
-}
-.gx-ambient-img {
-  position: absolute;
-  inset: -8%;
-  background-size: cover;
-  background-position: center;
-  filter: blur(52px) brightness(0.72) saturate(1.16);
-  transform: scale(1.18);
-  opacity: 0;
-  will-change: opacity;
-}
-.gx-ambient::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background:
-    radial-gradient(120% 100% at 50% 42%, rgba(5, 6, 10, 0.08) 0%, rgba(3, 4, 7, 0.42) 100%);
+  background: #05060a;
 }
 
 .gx-stage {
-  position: relative;
-  z-index: 1;
-  width: min(100vw, calc(100vh * 16 / 9));
-  aspect-ratio: 16 / 9;
-  overflow: hidden;
-  container-type: inline-size;
-  box-shadow: 0 50px 140px -50px rgba(0, 0, 0, 0.95);
-  background: #0b0d12;
-}
-
-.gx-layer {
   position: absolute;
   inset: 0;
+  overflow: hidden;
+  background: #05060a;
+}
+
+/* 宽幅图覆盖视口；交互坐标层只对应中央原始 16:9 画面。 */
+.gx-layer {
+  --media-w: max(100vw, calc(100vh * 2346 / 1005));
+  --media-h: max(100vh, calc(100vw * 1005 / 2346));
+
+  position: absolute;
+  left: calc(50% - var(--media-w) / 2);
+  top: calc(50% - var(--media-h) / 2);
+  width: var(--media-w);
+  height: var(--media-h);
   opacity: 0;
+  overflow: hidden;
   will-change: opacity, transform;
   pointer-events: none;
+}
+.gx-layer--anchor-bottom {
+  top: auto;
+  bottom: 0;
+}
+.gx-layer--original {
+  --media-w: max(100vw, calc(100vh * 16 / 9));
+  --media-h: max(100vh, calc(100vw * 9 / 16));
 }
 .gx-img {
   position: absolute;
@@ -539,6 +513,15 @@ onBeforeUnmount(() => {
   object-fit: cover;
   display: block;
   will-change: transform;
+}
+.gx-coords {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  height: 100%;
+  aspect-ratio: 16 / 9;
+  transform: translateX(-50%);
+  container-type: inline-size;
 }
 .gx-soft-shade {
   position: absolute;
