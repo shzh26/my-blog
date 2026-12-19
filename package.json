@@ -15,5 +15,8 @@
     "markdown-it": "^15.1.0",
     "pagecrypt": "^7.1.0",
     "vitepress": "^1.5.0"
+  },
+  "dependencies": {
+    "animejs": "^5.1.0"
   }
 }
