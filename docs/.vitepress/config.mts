@@ -1,3 +1,5 @@
+import { readFile, writeFile, mkdir } from 'node:fs/promises'
+import { join } from 'node:path'
 import { defineConfig, type DefaultTheme } from 'vitepress'
 
 /** Giscus 评论配置，填写后自动开启，获取方式见 README */
@@ -30,6 +32,16 @@ export default defineConfig<BlogThemeConfig>({
   base,
   lastUpdated: true,
   cleanUrls: true,
+
+  // Pages serves /gallery/ as an asset directory. Keep both URL forms usable.
+  async buildEnd({ outDir }) {
+    for (const route of ['gallery', 'posts/sonnet']) {
+      const html = await readFile(join(outDir, `${route}.html`), 'utf8')
+      const canonical = `<script>history.replaceState(history.state, '', location.pathname.replace(/(?:index\\.html)?$/, '').replace(/\\/$/, '') + location.search + location.hash)</script>`
+      await mkdir(join(outDir, route), { recursive: true })
+      await writeFile(join(outDir, route, 'index.html'), html.replace('<head>', `<head>${canonical}`))
+    }
+  },
 
   head: [
     [

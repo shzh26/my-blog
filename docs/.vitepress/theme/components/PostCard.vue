@@ -29,6 +29,6 @@ defineProps({
 
     <p v-if="post.excerpt" class="blog-excerpt">{{ post.excerpt }}</p>
 
-    <a class="blog-readmore" :href="withBase(post.url)">阅读全文 →</a>
+    <a class="blog-readmore" :href="withBase(post.url)">{{ post.tags.includes('影像诗') ? '观看短片' : '阅读全文' }} →</a>
   </article>
 </template>

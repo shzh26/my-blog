@@ -46,7 +46,7 @@ const articles = {
 
 // 以 1120 × 630 的设计稿为坐标系。每个画框可单独指定影像页或静态图。
 const frames = [
-  { x: 122, y: 406, w: 131, h: 195, title: '商籁致阿特波洛斯', film: withBase('/sonnet/index.html') },
+  { x: 122, y: 406, w: 131, h: 195, title: '商籁致阿特波洛斯', film: withBase('/sonnet/index.html?v=film-only-1') },
   { x: 312, y: 449, w: 74, h: 131, title: '窗前', image: 'dawn' },
   { x: 399, y: 470, w: 44, h: 86, title: '天使', image: 'angel' },
   { x: 721, y: 470, w: 44, h: 86, title: '河畔', image: 'river' },

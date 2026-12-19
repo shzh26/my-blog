@@ -45,6 +45,7 @@ onUnmounted(() => {
       <p class="hero-slogan">庭院很大，可以有围墙</p>
       <div class="hero-links">
         <a :href="withBase('/posts/')">开始阅读</a>
+        <a :href="withBase('/gallery')">进入画廊</a>
         <a :href="withBase('/about')">关于我</a>
       </div>
     </div>
@@ -269,7 +270,7 @@ onUnmounted(() => {
 
   .hero-links {
     margin-top: 30px;
-    gap: 30px;
+    gap: clamp(12px, 5vw, 30px);
   }
 
   .hero-credit,
